@@ -103,45 +103,6 @@
       to { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
     }
 
-
-    .music-dock {
-      position: fixed;
-      right: 14px;
-      bottom: 14px;
-      z-index: 20;
-      width: min(300px, calc(100vw - 28px));
-      border-radius: 18px;
-      padding: 10px 12px;
-      background: rgba(255,255,255,.9);
-      box-shadow: 0 10px 28px rgba(100,35,65,.18);
-      border: 1px solid rgba(255,255,255,.95);
-      backdrop-filter: blur(10px);
-      display: none;
-    }
-    .music-dock.show { display: block; animation: fadeIn .5s ease; }
-    .music-title {
-      font-size: .86rem;
-      font-weight: bold;
-      color: #6b3b50;
-      margin-bottom: 7px;
-    }
-    .music-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .music-actions button {
-      margin: 0;
-      padding: 9px 15px;
-      font-size: .9rem;
-    }
-    .music-note {
-      font-size: .76rem;
-      color: #795264;
-      margin-top: 6px;
-    }
-
     .hug-scene {
       width: min(94vw, 700px);
       height: min(70vh, 520px);
@@ -323,32 +284,8 @@
     </div>
   </section>
 
-
-  <!-- MUSIC: official YouTube link -->
-  <div class="music-dock" id="musicDock" aria-label="Music player">
-    <div class="music-title">🎵 A little music for the moment — HUSN</div>
-    <div class="music-actions">
-      <button onclick="openMusic()">Play HUSN ▶</button>
-    </div>
-    <div class="music-note">Tap play to listen on YouTube.</div>
-  </div>
-
   <script>
-    let musicStarted = false;
-
-    function startMusic() {
-      if (musicStarted) return;
-      musicStarted = true;
-      document.getElementById('musicDock').classList.add('show');
-    }
-
-    function openMusic() {
-      window.open(
-        'https://www.youtube.com/watch?v=gJLVTKhTnog',
-        '_blank',
-        'noopener,noreferrer'
-      );
-    }
+    
 
     function showPage(id) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -356,9 +293,7 @@
 
       // The first button tap is a user gesture, so this is the best
       // moment to request playback on mobile browsers.
-      if (id === 'apology' && !musicStarted) {
-        startMusic();
-      }
+    
     }
 
     function celebrate() {
